@@ -1,0 +1,173 @@
+# LateRevenge – Farben: &a, §a oder Hex &#ff5555. Nach Änderungen: /revenge reload
+
+revenge:
+  max-entries: 9                 # Größe der persönlichen Revenge-Liste
+  expire-hours: 168              # Danach verfällt eine Revenge (0 = nie)
+  counter-revenge: true          # Darf der Besiegte sich wiederum rächen?
+  disabled-worlds: []            # Tode in diesen Welten werden ignoriert
+
+tracking:
+  duration-seconds: 600          # Dauer der Verfolgung
+  cooldown-seconds: 300          # Wartezeit nach Ende einer Verfolgung (0 = keine)
+  update-interval-ticks: 40      # Kompass-Aktualisierung (20 = 1 Sekunde, Minimum 5)
+  pause-while-target-offline: true
+  allow-start-while-offline: true
+
+compass:
+  name: "§cRevenge Compass"
+  lore:
+    - "&7Ziel: &c{killer}"
+    - "&8Zeigt nur die Richtung – keine Teleportation."
+
+rewards:
+  enabled: true
+  xp-levels: 3
+  items:
+    - material: DIAMOND
+      amount: 3
+    - material: GOLDEN_APPLE
+      amount: 1
+      name: "&6Apfel der Rache"
+      lore:
+        - "&7Verdient gegen &c{killer}"
+  # Konsolenbefehle, Platzhalter: {player} {killer}
+  commands: []
+
+anti-farm:
+  require-tracking: false        # Belohnung nur bei aktiver Verfolgung
+  min-seconds-after-death: 60    # Mindestabstand zwischen Tod und Rache
+  pair-cooldown-hours: 24        # Pro Spielerpaar (beide Richtungen) nur 1 Belohnung
+  daily-reward-limit: 3          # Pro Spieler in 24 Stunden (0 = unbegrenzt)
+  min-target-playtime-minutes: 30
+  block-same-ip: true            # Bei Proxy nur mit korrektem IP-Forwarding!
+  block-same-team: true          # Gleiches Scoreboard-Team
+
+broadcast:
+  enabled: true
+  also-without-reward: false
+  message: "&8[&cRevenge&8] &e{player} &7hat sich an &c{killer} &7gerächt!"
+
+actionbar:
+  enabled: true
+  show-distance: false
+  tracking: "&cZiel: &f{killer} &8| &7Restzeit: &e{time}"
+  tracking-distance: "&cZiel: &f{killer} &8| &e{distance} Blöcke &8| &7{time}"
+  offline: "&c{killer} &7ist offline &8| &7Restzeit: &e{time}"
+  other-world: "&c{killer} &7ist in einer anderen Dimension &8| &e{time}"
+
+sounds:
+  tracking-start:
+    enabled: true
+    sound: "block.beacon.activate"
+    volume: 1.0
+    pitch: 1.2
+  revenge-success:
+    enabled: true
+    sound: "ui.toast.challenge_complete"
+    volume: 1.0
+    pitch: 1.0
+
+particles:
+  revenge-success:
+    enabled: true
+    type: TOTEM_OF_UNDYING       # Nur Partikel ohne Zusatzdaten
+    count: 80
+    offset: 0.6
+    speed: 0.3
+
+time:
+  format: "dd.MM.yyyy HH:mm"
+  zone: "Europe/Berlin"
+
+gui:
+  title: "&4&lLateSMP &8» &cRevenge"
+  size: 45                       # 9 bis 54, Vielfaches von 9
+  history-slots: [28, 29, 30, 31, 32, 33, 34]
+  status:
+    online: "&a● Online"
+    offline: "&c● Offline"
+    open: "&eOffen"
+    completed: "&aErfolgreich gerächt"
+    expired: "&8Verfallen"
+  items:
+    filler:
+      material: BLACK_STAINED_GLASS_PANE
+      name: " "
+    head:
+      slot: 13
+      name: "&c&l{killer}"
+      lore: ["&7Dein letzter Killer", "", "&7Status: {online}", "&7Revenge: {state}"]
+    death-time:
+      slot: 11
+      material: CLOCK
+      name: "&6Letzter Tod"
+      lore: ["&f{date}", "&8{ago}"]
+    status:
+      slot: 15
+      material: SPYGLASS
+      name: "&bStatus"
+      lore: ["&7{killer}: {online}"]
+    track:
+      slot: 22
+      material: COMPASS
+      name: "&a&lVerfolgen"
+      lore: ["&7Klicke, um den", "&7Revenge Compass zu erhalten."]
+    stop:
+      slot: 22
+      material: REDSTONE_BLOCK
+      name: "&c&lVerfolgung beenden"
+      lore: ["&7Restzeit: &e{time}"]
+    unavailable:
+      slot: 22
+      material: GRAY_DYE
+      name: "&7Verfolgung nicht möglich"
+      lore: ["&7Revenge: {state}"]
+    empty:
+      slot: 13
+      material: SKELETON_SKULL
+      name: "&7Noch kein Killer"
+      lore: ["&8Du hast nichts zu rächen."]
+    history:
+      name: "&c{killer}"
+      lore: ["&7{date}", "&7Revenge: {state}"]
+    close:
+      slot: 40
+      material: BARRIER
+      name: "&cSchließen"
+      lore: []
+
+messages:
+  prefix: "&8[&cRevenge&8] &7"
+  no-permission: "&cDafür fehlt dir die Berechtigung."
+  players-only: "&cNur Spieler können diesen Befehl nutzen."
+  usage: "&eNutzung: /revenge [track|stop|info|reload]"
+  reloaded: "&aKonfiguration neu geladen."
+  reload-failed: "&cConfig fehlerhaft – alte Einstellungen bleiben aktiv. Siehe Konsole."
+  new-revenge: "&c{killer} &7hat dich getötet. Mit &e/revenge &7kannst du dich rächen."
+  info: "Letzter Killer: &c{killer} &8| &f{date} &8({ago}) &8| {online} &8| {state}"
+  no-entry: "Du hast noch keinen Killer."
+  not-available: "Diese Revenge ist nicht mehr offen: {state}"
+  tracking-started: "&aVerfolgung von &c{killer} &agestartet. Dauer: &e{time}"
+  tracking-already: "Du verfolgst &c{killer} &7bereits. Restzeit: &e{time}"
+  tracking-stopped: "Verfolgung beendet."
+  tracking-expired: "&cDie Zeit für deine Verfolgung ist abgelaufen."
+  tracking-new-killer: "Du hast einen neuen Killer – die alte Verfolgung wurde beendet."
+  not-tracking: "Du verfolgst gerade niemanden."
+  cooldown: "&cBitte warte noch &e{time}&c."
+  inventory-full: "&cSchaffe zuerst einen freien Inventarplatz."
+  target-offline: "&c{killer} &7ist offline. Die Verfolgung wird bei seiner Rückkehr fortgesetzt."
+  target-offline-start: "&c{killer} &7ist offline."
+  target-online: "&c{killer} &7ist wieder online – die Verfolgung läuft weiter."
+  compass-locked: "&cDen Revenge Compass kannst du nicht weggeben. Nutze /revenge stop."
+  success: "&aRevenge erfolgreich! Du hast &c{killer} &abesiegt."
+  reward-received: "&aDu hast deine Belohnung erhalten."
+  reward-pending: "Deine Belohnung bekommst du nach dem Respawn oder nächsten Login."
+  denied:
+    DISABLED: "Belohnungen sind deaktiviert."
+    NOT_TRACKING: "Keine Belohnung: Die Verfolgung war nicht aktiv."
+    TOO_FAST: "Keine Belohnung: Zu kurz nach deinem Tod."
+    SAME_IP: "Keine Belohnung: Gleiche Verbindung."
+    SAME_TEAM: "Keine Belohnung: Ihr seid im selben Team."
+    LOW_PLAYTIME: "Keine Belohnung: Der Gegner hat zu wenig Spielzeit."
+    PAIR_COOLDOWN: "Keine Belohnung: Für euch beide gab es kürzlich schon eine."
+    DAILY_LIMIT: "Keine Belohnung: Tageslimit erreicht."

@@ -1,0 +1,23 @@
+name: LateRevenge
+version: 1.0.0
+main: de.latesmp.laterevenge.LateRevengePlugin
+api-version: '26.3'
+description: Revenge-System für LateSMP
+author: LateSMP
+commands:
+  revenge:
+    description: Revenge-System
+    usage: /revenge [track|stop|info|reload]
+permissions:
+  laterevenge.use:
+    description: Revenge-System nutzen
+    default: true
+  laterevenge.reload:
+    description: Konfiguration neu laden
+    default: op
+  laterevenge.admin:
+    description: Alle LateRevenge-Rechte
+    default: op
+    children:
+      laterevenge.use: true
+      laterevenge.reload: true
